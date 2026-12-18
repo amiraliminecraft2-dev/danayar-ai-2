@@ -9,69 +9,110 @@ import android.widget.*
 
 class MainActivity : Activity() {
 
+    private val bg = Color.rgb(20, 35, 45)
+    private val green = Color.rgb(55, 190, 125)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        showMenu()
+    }
 
+    private fun showMenu() {
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
-        layout.setPadding(24, 24, 24, 24)
-       layout.layoutDirection = android.view.View.LAYOUT_DIRECTION_RTL
-        layout.setBackgroundColor(Color.rgb(245, 248, 255))
+        layout.gravity = Gravity.CENTER
+        layout.setPadding(28, 30, 28, 30)
+        layout.setBackgroundColor(bg)
 
         val title = TextView(this)
-        title.text = "🤖 دانایار AI"
-        title.textSize = 28f
+        title.text = "HIDE & SEEK 3D"
+        title.textSize = 32f
+        title.setTextColor(Color.WHITE)
         title.gravity = Gravity.CENTER
-        title.setTextColor(Color.rgb(30, 70, 150))
 
-        val messages = TextView(this)
-        messages.text = "سلام! من دانایار هستم.\nسؤال درسی‌ات را بپرس."
-        messages.textSize = 18f
-        messages.setTextColor(Color.BLACK)
-        messages.setPadding(12, 30, 12, 30)
+        val subtitle = TextView(this)
+        subtitle.text = "فرار کن، مخفی شو، زنده بمان!"
+        subtitle.textSize = 17f
+        subtitle.setTextColor(green)
+        subtitle.gravity = Gravity.CENTER
 
-        val scroll = ScrollView(this)
-        scroll.addView(messages)
+        val play = makeButton("شروع بازی")
+        val settings = makeButton("تنظیمات")
+        val about = makeButton("درباره بازی")
 
-        val input = EditText(this)
-        input.hint = "سؤالت را بنویس..."
+        play.setOnClickListener {
+            showComingSoon()
+        }
 
-        val send = Button(this)
-        send.text = "ارسال سؤال"
+        settings.setOnClickListener {
+            showSettings()
+        }
 
-        send.setOnClickListener {
-            val q = input.text.toString().trim()
-
-            if (q.isNotEmpty()) {
-                messages.append("\n\nتو: $q\nدانایار: ${answer(q)}")
-                input.text.clear()
-                scroll.post {
-                    scroll.fullScroll(ScrollView.FOCUS_DOWN)
-                }
-            }
+        about.setOnClickListener {
+            android.app.AlertDialog.Builder(this)
+                .setTitle("درباره بازی")
+                .setMessage("Hide & Seek 3D\nتو مخفی می‌شوی و هوش مصنوعی دنبالت می‌گردد!")
+                .setPositiveButton("باشه", null)
+                .show()
         }
 
         layout.addView(title)
-        layout.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-        layout.addView(input)
-        layout.addView(send)
+        layout.addView(subtitle)
+        addSpace(layout, 55)
+        layout.addView(play)
+        addSpace(layout, 12)
+        layout.addView(settings)
+        addSpace(layout, 12)
+        layout.addView(about)
 
         setContentView(layout)
     }
 
-    private fun answer(q: String): String {
-        return when {
-            q.contains("فتوسنتز") ->
-                "فتوسنتز فرایندی است که گیاه با نور خورشید غذا می‌سازد."
+    private fun makeButton(text: String): Button {
+        val button = Button(this)
+        button.text = text
+        button.textSize = 18f
+        button.setTextColor(Color.WHITE)
+        button.setBackgroundColor(green)
+        return button
+    }
 
-            q.contains("اتم") ->
-                "اتم کوچک‌ترین واحد سازنده یک عنصر است."
+    private fun addSpace(layout: LinearLayout, height: Int) {
+        val space = android.view.View(this)
+        layout.addView(space,
+            LinearLayout.LayoutParams(1, height))
+    }
 
-            q.contains("نیرو") ->
-                "نیرو می‌تواند حرکت یا شکل اجسام را تغییر دهد."
+    private fun showSettings() {
+        val options = arrayOf(
+            "صدا روشن",
+            "کیفیت گرافیک: متوسط",
+            "حساسیت دوربین: متوسط"
+        )
 
-            else ->
-                "این نسخه آزمایشی است. هنوز مدل هوش مصنوعی آفلاین متصل نشده است."
-        }
+        android.app.AlertDialog.Builder(this)
+            .setTitle("تنظیمات بازی")
+            .setItems(options) { _, which ->
+                val messages = arrayOf(
+                    "تنظیم صدا در مرحله بعد فعال می‌شود.",
+                    "تنظیم کیفیت در مرحله گرافیک اضافه می‌شود.",
+                    "تنظیم حساسیت در مرحله کنترل اضافه می‌شود."
+                )
+
+                android.widget.Toast.makeText(
+                    this, messages[which],
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            }
+            .setNegativeButton("بازگشت", null)
+            .show()
+    }
+
+    private fun showComingSoon() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle("آماده‌ای؟")
+            .setMessage("محیط سه‌بعدی بازی در مرحله بعد ساخته می‌شود!")
+            .setPositiveButton("باشه", null)
+            .show()
     }
 }
