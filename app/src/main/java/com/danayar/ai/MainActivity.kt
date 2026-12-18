@@ -15,7 +15,7 @@ class MainActivity : Activity() {
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
         layout.setPadding(24, 24, 24, 24)
-        layout.layoutDirection = LinearLayout.RTL
+       layout.layoutDirection = android.view.View.LAYOUT_DIRECTION_RTL
         layout.setBackgroundColor(Color.rgb(245, 248, 255))
 
         val title = TextView(this)
